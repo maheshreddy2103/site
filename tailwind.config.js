@@ -12,22 +12,30 @@ export default {
       colors: {
         // FinTech design tokens (Whitish light mode)
         fintech: {
-          light: '#F8FAFC',
+          light: '#F5F7FA',
           card: '#FFFFFF',
           surface: '#F1F5F9',
           emerald: '#10B981',
-          indigo: '#6366F1',
+          indigo: '#D97706',
           cyan: '#06B6D4',
           slate: '#475569'
         },
-        cream: '#F8FAFC',
-        navy: '#0F172A',
-        'brand-maroon': '#4F46E5',
-        'brand-gold': 'rgba(15, 23, 42, 0.06)',
-        'brand-cream': '#FFFFFF'
+        homeplus: {
+          amber: '#D97706',
+          gold: '#F59E0B',
+          orange: '#EA580C',
+          cream: '#FEF9EC',
+          navy: '#0B1221',
+          slate: '#131D33'
+        },
+        cream: '#F5F7FA',
+        navy: '#0B1221',
+        'brand-maroon': '#B45309',
+        'brand-gold': 'rgba(217, 119, 6, 0.25)',
+        'brand-cream': '#FEF9EC'
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Noto Sans Telugu"', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace']
       },
       boxShadow: {

@@ -3,10 +3,14 @@
 @tailwind utilities;
 
 :root {
-  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', Inter, system-ui, sans-serif;
   color-scheme: light;
-  background-color: #F8FAFC;
-  color: #0F172A;
+  background-color: #F5F7FA;
+  color: #0B1221;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html.dark {
@@ -18,8 +22,8 @@ html.dark {
 body {
   margin: 0;
   padding: 0;
-  background-color: #F8FAFC;
-  color: #0F172A;
+  background-color: #F5F7FA;
+  color: #0B1221;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }

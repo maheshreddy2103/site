@@ -1,168 +1,313 @@
-import React from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import React, { useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import {
+  Search,
+  ShoppingCart,
+  BarChart3,
+  Phone,
+  Pencil,
+  Globe,
+  Menu,
+  X,
+  User as UserIcon,
+  LogIn
+} from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { useTheme } from '../context/ThemeContext'
+import { useStore } from '../context/StoreContext'
+import { COPY } from '../data/storeContent'
 import LogoutButton from './LogoutButton'
-import { ShieldCheck, Sparkles, ArrowRight, User as UserIcon, Sun, Moon } from 'lucide-react'
 
 export default function Navbar() {
   const { user } = useAuth()
-  const { theme, toggleTheme } = useTheme()
+  const {
+    language,
+    toggleLanguage,
+    storeInfo,
+    searchQuery,
+    setSearchQuery,
+    cartCount,
+    compareIds,
+    setCartOpen,
+    setCompareOpen,
+    setEditStoreOpen
+  } = useStore()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
+  const t = COPY[language]
+
   const userRole = user?.role
-  const userName = user?.name || ''
+  const portalPath =
+    userRole === 'Customer'
+      ? '/customer/dashboard'
+      : userRole === 'Admin' || userRole === 'CEO'
+      ? '/admin/dashboard'
+      : userRole === 'Manager'
+      ? '/manager/dashboard'
+      : userRole === 'Finance Manager' || userRole === 'Finance'
+      ? '/finance/dashboard'
+      : userRole === 'Sales Manager' || userRole === 'Sales'
+      ? '/sales/dashboard'
+      : userRole
+      ? '/employee/dashboard'
+      : null
 
-  const portalPath = userRole === 'Customer'
-    ? '/customer/dashboard'
-    : userRole === 'Admin' || userRole === 'CEO'
-    ? '/admin/dashboard'
-    : userRole === 'Manager'
-    ? '/manager/dashboard'
-    : userRole === 'Finance Manager' || userRole === 'Finance'
-    ? '/finance/dashboard'
-    : userRole === 'Sales Manager' || userRole === 'Sales'
-    ? '/sales/dashboard'
-    : userRole
-    ? '/employee/dashboard'
-    : null
+  const goToSection = (sectionId: string) => {
+    setMobileMenuOpen(false)
+    if (location.pathname !== '/') {
+      navigate('/')
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      }, 120)
+    } else {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Auto-Save', path: '/plans', badge: '₹50/day' },
-    { name: 'Appliances', path: '/products', badge: '0% EMI' },
-    { name: 'Calculator', path: '/calculator' },
-    { name: 'Track Orders', path: '/orders' },
-    { name: 'Support', path: '/support' }
-  ]
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    goToSection('appliances')
+  }
 
   return (
-    <header className="sticky top-0 z-50 w-full px-4 sm:px-8 pt-3 pb-2 bg-[#F8FAFC]/90 dark:bg-[#0B0F19]/90 backdrop-blur-md transition-colors duration-200">
-      <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#131B2E]/95 backdrop-blur-xl px-5 py-3 shadow-md shadow-slate-200/50 dark:shadow-black/40 transition-colors duration-200">
-        <div className="flex items-center justify-between">
-          
-          {/* Dual-Tone Geometric Tech Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-900 p-0.5 shadow-md shadow-indigo-500/20 group-hover:shadow-indigo-500/30 transition-all duration-300">
-              <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-white dark:bg-slate-900">
-                <svg className="w-5 h-5 text-indigo-600 dark:text-indigo-400 group-hover:text-emerald-600 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                </svg>
-              </div>
-              <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-white dark:border-slate-900"></span>
-              </span>
-            </div>
-            
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="font-sans font-extrabold text-base tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
-                  LAKSHMI
-                </span>
-                <span className="rounded bg-indigo-50 dark:bg-indigo-500/20 px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">
-                  FINTECH
-                </span>
-              </div>
-              <span className="text-[10px] uppercase font-mono tracking-[0.18em] text-slate-500 dark:text-slate-400">
-                Milestone Savings &amp; Finance
-              </span>
-            </div>
-          </Link>
-
-          {/* Navigation Links with animated indicator */}
-          <nav className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.path
-              return (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={`relative px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 rounded-xl flex items-center gap-1.5 ${
-                    isActive
-                      ? 'text-indigo-600 bg-indigo-50 border border-indigo-200 dark:text-white dark:bg-indigo-600/25 dark:border-indigo-500/40 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/5'
-                  }`}
-                >
-                  {link.name}
-                  {link.badge && (
-                    <span className="rounded-full bg-emerald-100 dark:bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
-                      {link.badge}
-                    </span>
-                  )}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-4 bg-gradient-to-r from-emerald-500 to-indigo-600 rounded-full" />
-                  )}
-                </Link>
-              )
-            })}
-          </nav>
-
-          {/* CTA & User Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            
-            {/* Theme Toggle Button (Light / Dark Switcher) */}
+    <div className="sticky top-0 z-50 w-full">
+      {/* Top Announcement & Utility Bar */}
+      <div className="bg-[#0B1221] text-slate-200 border-b border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px] sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+            <span className="font-bold text-amber-400">{t.promoTicker}</span>
+            <span className="hidden md:inline text-white/30">|</span>
+            <span className="hidden md:inline font-mono text-[10px] text-slate-300">
+              CIN: {storeInfo.cin} • GSTIN: {storeInfo.gstin}
+            </span>
+          </div>
+          <div className="flex items-center gap-2.5 ml-auto">
+            <a
+              href={`tel:${storeInfo.primaryPhone.replace(/\s+/g, '')}`}
+              className="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 transition"
+            >
+              <Phone className="h-3 w-3" />
+              <span>{storeInfo.primaryPhone}</span>
+            </a>
+            <span className="text-white/30">|</span>
             <button
               type="button"
-              onClick={toggleTheme}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-amber-300 dark:hover:bg-white/10 transition cursor-pointer shadow-xs"
-              title={theme === 'dark' ? 'Switch to Light (Whitish) Mode' : 'Switch to Dark Mode'}
-              aria-label="Toggle theme mode"
+              onClick={toggleLanguage}
+              className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-0.5 font-semibold text-white hover:bg-white/15 transition cursor-pointer"
             >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="w-4 h-4 text-amber-400 fill-amber-400/20" />
-                  <span className="hidden sm:inline text-[11px] font-semibold text-slate-200">Light</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-4 h-4 text-slate-600 fill-slate-200" />
-                  <span className="hidden sm:inline text-[11px] font-semibold text-slate-700">Dark</span>
-                </>
-              )}
+              <Globe className="h-3 w-3 text-amber-400" />
+              <span>{t.langToggle}</span>
             </button>
-
-            {user ? (
-              <>
-                {portalPath && (
-                  <Link
-                    to={portalPath}
-                    className="flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300 transition shadow-xs"
-                  >
-                    <UserIcon className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                    <span>{userName ? userName.split(' ')[0] : 'Portal'}</span>
-                  </Link>
-                )}
-                <LogoutButton />
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/admin/login"
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10 transition"
-                  title="Institutional Admin Gateway"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                  <span>Admin</span>
-                </Link>
-                <Link
-                  to="/login"
-                  className="rounded-xl px-3 sm:px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/5 transition"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  to="/signup"
-                  className="group relative inline-flex items-center gap-1.5 sm:gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black shadow-md shadow-orange-500/20 transition-all duration-300 hover:scale-[1.03] hover:shadow-orange-500/30 active:scale-[0.98]"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-black" />
-                  <span>Join Now</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </>
-            )}
+            <button
+              type="button"
+              onClick={() => setEditStoreOpen(true)}
+              className="hidden sm:inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-0.5 font-semibold text-slate-200 hover:bg-white/15 hover:text-white transition cursor-pointer"
+            >
+              <Pencil className="h-3 w-3 text-amber-400" />
+              <span>Edit Store Info</span>
+            </button>
           </div>
         </div>
       </div>
-    </header>
+
+      {/* Main White Showroom Header */}
+      <header className="w-full border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-sm">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Top Row: Brand + Search */}
+          <div className="flex items-center justify-between gap-4 py-3">
+            <Link to="/" className="flex items-center gap-3 group shrink-0">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-orange-600 text-white shadow-md shadow-amber-500/25 font-black text-base tracking-tight">
+                HA
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm sm:text-base font-black tracking-tight text-slate-900 group-hover:text-amber-700 transition">
+                    {storeInfo.shortName}
+                  </span>
+                  <span className="hidden sm:inline-block rounded-md bg-amber-100 border border-amber-200 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-900">
+                    {storeInfo.cityBadge}
+                  </span>
+                </div>
+                <span className="text-[11px] text-slate-500 font-medium leading-tight">
+                  {storeInfo.tagline}
+                </span>
+              </div>
+            </Link>
+
+            {/* Search Input */}
+            <form onSubmit={handleSearchSubmit} className="hidden md:flex flex-1 max-w-md ml-auto">
+              <div className="relative w-full">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t.searchPlaceholder}
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 transition"
+                />
+              </div>
+            </form>
+
+            {/* Mobile toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="lg:hidden rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 cursor-pointer"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+
+          {/* Navigation Bar Row */}
+          <div className="hidden lg:flex items-center justify-between gap-4 border-t border-slate-100 py-2">
+            <nav className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => goToSection('appliances')}
+                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition cursor-pointer"
+              >
+                {t.navAppliances}
+              </button>
+              <button
+                type="button"
+                onClick={() => goToSection('calculators')}
+                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition cursor-pointer"
+              >
+                {t.navCalculators}
+              </button>
+              <button
+                type="button"
+                onClick={() => goToSection('membership')}
+                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition cursor-pointer"
+              >
+                {t.navMembership}
+              </button>
+              <button
+                type="button"
+                onClick={() => goToSection('store-jobs')}
+                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition cursor-pointer"
+              >
+                {t.navStoreJobs}
+              </button>
+            </nav>
+
+            <div className="flex items-center gap-2.5">
+              {/* Compare Pill */}
+              <button
+                type="button"
+                onClick={() => setCompareOpen(true)}
+                className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-[#FEF9EC] px-3.5 py-1.5 text-[13px] font-bold text-amber-900 hover:bg-amber-100 transition cursor-pointer"
+              >
+                <BarChart3 className="h-3.5 w-3.5 text-amber-600" />
+                <span>{t.navCompare}</span>
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-extrabold text-white">
+                  {compareIds.length}
+                </span>
+              </button>
+
+              {/* Cart Button */}
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-1.5 text-[13px] font-extrabold text-white shadow-sm shadow-amber-500/30 hover:from-amber-400 hover:to-orange-500 transition cursor-pointer"
+              >
+                <ShoppingCart className="h-3.5 w-3.5" />
+                <span>{t.navCart}</span>
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#0B1221] px-1.5 text-[11px] font-extrabold text-white">
+                  {cartCount}
+                </span>
+              </button>
+
+              <div className="h-5 w-px bg-slate-200 mx-0.5" />
+
+              {user ? (
+                <div className="flex items-center gap-2">
+                  {portalPath && (
+                    <Link
+                      to={portalPath}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100"
+                    >
+                      <UserIcon className="h-3.5 w-3.5 text-amber-600" />
+                      <span>{user.name ? user.name.split(' ')[0] : 'Portal'}</span>
+                    </Link>
+                  )}
+                  <LogoutButton />
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition"
+                >
+                  <LogIn className="h-3.5 w-3.5 text-slate-500" />
+                  <span>Login</span>
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile Drawer Menu */}
+          {mobileMenuOpen && (
+            <div className="lg:hidden border-t border-slate-100 py-3 space-y-3">
+              <form onSubmit={handleSearchSubmit} className="relative">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t.searchPlaceholder}
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2 text-xs text-slate-900 outline-none focus:border-amber-500"
+                />
+              </form>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" onClick={() => goToSection('appliances')} className="rounded-xl bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-800">
+                  {t.navAppliances}
+                </button>
+                <button type="button" onClick={() => goToSection('calculators')} className="rounded-xl bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-800">
+                  {t.navCalculators}
+                </button>
+                <button type="button" onClick={() => goToSection('membership')} className="rounded-xl bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-800">
+                  {t.navMembership}
+                </button>
+                <button type="button" onClick={() => goToSection('store-jobs')} className="rounded-xl bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-800">
+                  {t.navStoreJobs}
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    setCompareOpen(true)
+                  }}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-[#FEF9EC] px-3 py-2 text-xs font-bold text-amber-900"
+                >
+                  <BarChart3 className="h-3.5 w-3.5" />
+                  {t.navCompare} ({compareIds.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    setCartOpen(true)
+                  }}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-3 py-2 text-xs font-extrabold text-white"
+                >
+                  <ShoppingCart className="h-3.5 w-3.5" />
+                  {t.navCart} ({cartCount})
+                </button>
+                <Link
+                  to={portalPath || '/login'}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800"
+                >
+                  {user ? 'Portal' : 'Login'}
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </header>
+    </div>
   )
 }

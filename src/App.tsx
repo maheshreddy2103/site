@@ -2,8 +2,10 @@ import React from 'react'
 import { HashRouter as Router, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
+import { StoreProvider } from './context/StoreContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import StoreOverlays from './components/StoreOverlays'
 
 // Public Pages
 import Home from './pages/Home'
@@ -45,10 +47,11 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <Router>
-          <div className="flex flex-col min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 transition-colors duration-200">
-            <Navbar />
-          <main className="flex-1">
+        <StoreProvider>
+          <Router>
+            <div className="flex flex-col min-h-screen bg-[#F5F7FA] text-slate-900 transition-colors duration-200">
+              <Navbar />
+              <main className="flex-1">
             <Routes>
               {/* Public Routes */}
               <Route path="/" element={<Home />} />
@@ -93,11 +96,13 @@ export default function App() {
               <Route path="*" element={<Home />} />
             </Routes>
           </main>
-          <Footer />
-        </div>
-      </Router>
-    </AuthProvider>
-  </ThemeProvider>
-)
+              <Footer />
+              <StoreOverlays />
+            </div>
+          </Router>
+        </StoreProvider>
+      </AuthProvider>
+    </ThemeProvider>
+  )
 }
 
