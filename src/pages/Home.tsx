@@ -230,20 +230,20 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-slate-900">
+    <div className="min-h-screen bg-[#F4F7F7] text-slate-900">
       {/* ================================================================
           SECTION 1: HERO & OFFICIAL BROCHURE COMPARISON
       ================================================================ */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1221] via-[#101A30] to-[#0B1221] text-white border-b border-amber-500/20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B2B2E] via-[#0E3538] to-[#0B2B2E] text-white border-b border-teal-500/30">
         {/* Subtle radial amber accents */}
-        <div className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-amber-500/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-10 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl" />
+        <div className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-teal-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-10 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-4 py-1.5 text-[11px] font-bold tracking-wider text-amber-300 uppercase">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-teal-300/30 bg-teal-500/15 px-4 py-1.5 text-[11px] font-bold tracking-wider text-amber-300 uppercase">
                 <span>★ {t.heroEyebrow}</span>
                 <span className="text-amber-500/60">•</span>
                 <span className="text-white">{t.heroMega}</span>
@@ -251,7 +251,7 @@ export default function Home() {
 
               <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.1] tracking-tight text-white">
                 {t.heroTitleStart}{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200">
                   {t.heroTitleHighlight}
                 </span>
               </h1>
@@ -288,7 +288,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => scrollTo('appliances')}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-amber-500/25 hover:from-amber-400 hover:to-orange-500 transition cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-700 px-4 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-teal-700/25 hover:from-teal-500 hover:to-emerald-600 transition cursor-pointer whitespace-nowrap"
                 >
                   <span>{t.ctaCatalog}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -304,7 +304,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => scrollTo('membership')}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-2.5 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-teal-300/45 bg-teal-500/15 px-3.5 py-2.5 text-xs font-bold text-amber-300 hover:bg-teal-500/20 transition cursor-pointer whitespace-nowrap"
                 >
                   <CreditCard className="h-3.5 w-3.5" />
                   <span>{t.ctaJoin}</span>
@@ -314,10 +314,10 @@ export default function Home() {
 
             {/* Right: Official Brochure Comparison Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-amber-400/30 bg-white p-5 sm:p-6 text-slate-900 shadow-2xl">
+              <div className="rounded-3xl border border-teal-300/30 bg-white p-5 sm:p-6 text-slate-900 shadow-2xl">
                 <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
                   <div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-amber-700">
+                    <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-teal-700">
                       OFFICIAL BROCHURE COMPARISON
                     </span>
                     <h2 className="mt-0.5 text-lg sm:text-xl font-extrabold text-slate-900">
@@ -386,18 +386,18 @@ export default function Home() {
                 </div>
 
                 {/* 10% Yearly Membership Highlight */}
-                <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-[#FEF9EC] p-3.5">
+                <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-[#F0F9F8] p-3.5">
                   <div className="text-xs leading-snug text-slate-800">
-                    <span className="block text-[10px] font-extrabold uppercase tracking-wider text-amber-800">
+                    <span className="block text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
                       10% Yearly Membership Interest Benefit:
                     </span>
                     Pay ₹2,000 × 12 months (₹24,000) → Get{' '}
-                    <strong className="text-amber-900 font-extrabold">₹26,400</strong> for appliance shopping!
+                    <strong className="text-teal-900 font-extrabold">₹26,400</strong> for appliance shopping!
                   </div>
                   <button
                     type="button"
                     onClick={() => scrollTo('membership')}
-                    className="shrink-0 rounded-xl bg-[#0B1221] px-4 py-2 text-xs font-extrabold text-white hover:bg-slate-800 transition cursor-pointer"
+                    className="shrink-0 rounded-xl bg-[#0B2B2E] px-4 py-2 text-xs font-extrabold text-white hover:bg-slate-800 transition cursor-pointer"
                   >
                     Get Card
                   </button>
@@ -414,7 +414,7 @@ export default function Home() {
       <section id="appliances" className="scroll-mt-40 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-700">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-teal-700">
               {t.catalogEyebrow}
             </span>
             <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
@@ -425,12 +425,12 @@ export default function Home() {
             </p>
           </div>
 
-          <label className="inline-flex items-center gap-2.5 rounded-xl border border-amber-200 bg-[#FEF9EC] px-4 py-2.5 text-xs font-bold text-amber-950 cursor-pointer select-none shadow-xs">
+          <label className="inline-flex items-center gap-2.5 rounded-xl border border-teal-200 bg-[#F0F9F8] px-4 py-2.5 text-xs font-bold text-teal-950 cursor-pointer select-none shadow-xs">
             <input
               type="checkbox"
               checked={showMemberEmi}
               onChange={(e) => setShowMemberEmi(e.target.checked)}
-              className="h-4 w-4 rounded accent-amber-600 cursor-pointer"
+              className="h-4 w-4 rounded accent-teal-600 cursor-pointer"
             />
             <span>Show HomePlus Member 0% EMI &amp; Savings vs. Other Stores</span>
           </label>
@@ -451,15 +451,15 @@ export default function Home() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                   active
-                    ? 'bg-[#0B1221] text-white shadow-sm'
-                    : 'border border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50'
+                    ? 'bg-[#0B2B2E] text-white shadow-sm'
+                    : 'border border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-teal-50'
                 }`}
               >
                 <span>{cat.icon}</span>
                 <span>{cat.label}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
-                    active ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-600'
+                    active ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'
                   }`}
                 >
                   {count}
@@ -478,7 +478,7 @@ export default function Home() {
             <select
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-amber-500 cursor-pointer"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-teal-600 cursor-pointer"
             >
               <option value="All">All Authorized Brands ({HOMEPLUS_BRANDS.length})</option>
               {HOMEPLUS_BRANDS.map((b) => (
@@ -492,7 +492,7 @@ export default function Home() {
           <div className="md:col-span-4 space-y-1">
             <div className="flex justify-between text-[10px] font-extrabold uppercase tracking-wider">
               <span className="text-slate-500">MAX PRICE BUDGET</span>
-              <span className="text-amber-700">UP TO {formatINR(maxPrice)}</span>
+              <span className="text-teal-700">UP TO {formatINR(maxPrice)}</span>
             </div>
             <input
               type="range"
@@ -501,7 +501,7 @@ export default function Home() {
               step={1000}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="w-full h-2 rounded-lg bg-slate-200 accent-amber-500 cursor-pointer"
+              className="w-full h-2 rounded-lg bg-slate-200 accent-teal-600 cursor-pointer"
             />
           </div>
 
@@ -512,7 +512,7 @@ export default function Home() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-amber-500 cursor-pointer"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-teal-600 cursor-pointer"
             >
               <option value="featured">Featured Showroom Bestsellers</option>
               <option value="price-low">Price: Low to High</option>
@@ -556,7 +556,7 @@ export default function Home() {
               return (
                 <article
                   key={p.sku}
-                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-amber-400 hover:shadow-lg transition-all duration-200"
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-teal-400 hover:shadow-lg transition-all duration-200"
                 >
                   <div>
                     <div className="relative h-44 w-full overflow-hidden bg-slate-100 border-b border-slate-100">
@@ -566,7 +566,7 @@ export default function Home() {
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <span className="absolute left-2.5 top-2.5 rounded-lg bg-[#0B1221]/90 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                      <span className="absolute left-2.5 top-2.5 rounded-lg bg-[#0B2B2E]/90 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
                         {p.brand}
                       </span>
                       <span className="absolute right-2.5 top-2.5 rounded-lg bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold text-white shadow-sm">
@@ -581,7 +581,7 @@ export default function Home() {
                       <div className="text-[10px] font-mono font-semibold text-slate-400">
                         Model: {p.model}
                       </div>
-                      <h3 className="text-sm font-extrabold leading-snug text-slate-900 line-clamp-2 group-hover:text-amber-800 transition">
+                      <h3 className="text-sm font-extrabold leading-snug text-slate-900 line-clamp-2 group-hover:text-teal-800 transition">
                         {p.name}
                       </h3>
                       <ul className="space-y-1 pt-1 text-[11px] text-slate-600">
@@ -602,11 +602,11 @@ export default function Home() {
                     </div>
 
                     {showMemberEmi && (
-                      <div className="rounded-xl border border-amber-200/80 bg-[#FEF9EC] px-2.5 py-2 text-[11px] leading-snug">
+                      <div className="rounded-xl border border-teal-200/80 bg-[#F0F9F8] px-2.5 py-2 text-[11px] leading-snug">
                         <div className="font-extrabold text-emerald-700">
                           0% Member EMI: {formatINR(p.monthlyEmi12)}/mo × 12
                         </div>
-                        <div className="text-amber-900 font-medium">
+                        <div className="text-teal-900 font-medium">
                           Save ~{formatINR(estSavings)} in fees/interest vs other stores
                         </div>
                       </div>
@@ -615,7 +615,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => addToCart(p.sku)}
-                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-3 py-2 text-xs font-extrabold text-white shadow-xs hover:from-amber-400 hover:to-orange-500 transition cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-700 px-3 py-2 text-xs font-extrabold text-white shadow-xs hover:from-teal-500 hover:to-emerald-600 transition cursor-pointer"
                     >
                       <ShoppingCart className="h-3.5 w-3.5" />
                       <span>+ Add to Showroom Order</span>
@@ -637,7 +637,7 @@ export default function Home() {
                       <button
                         type="button"
                         onClick={() => setActiveProductSku(p.sku)}
-                        className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-800 hover:border-amber-400 hover:bg-amber-50 transition cursor-pointer"
+                        className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-800 hover:border-teal-400 hover:bg-teal-50 transition cursor-pointer"
                       >
                         EMI &amp; Specs
                       </button>
@@ -650,9 +650,9 @@ export default function Home() {
         )}
 
         {/* Furniture & Home Comforts Banner */}
-        <div className="flex flex-col gap-4 rounded-3xl border border-amber-300/60 bg-gradient-to-r from-[#FEF9EC] via-amber-50 to-orange-50 p-6 sm:flex-row sm:items-center sm:justify-between shadow-xs">
+        <div className="flex flex-col gap-4 rounded-3xl border border-teal-200 bg-gradient-to-r from-[#F0F9F8] via-teal-50/70 to-amber-50/60 p-6 sm:flex-row sm:items-center sm:justify-between shadow-xs">
           <div className="space-y-1.5 max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-800">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
               <Gift className="h-4 w-4 text-amber-600" />
               <span>FURNITURE &amp; HOME COMFORTS DEPARTMENT • MONTHLY LOYALTY GIVEAWAYS</span>
             </div>
@@ -669,7 +669,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => scrollTo('store-jobs')}
-            className="shrink-0 rounded-xl bg-[#0B1221] px-5 py-3 text-xs font-extrabold text-white hover:bg-slate-800 transition cursor-pointer"
+            className="shrink-0 rounded-xl bg-[#0B2B2E] px-5 py-3 text-xs font-extrabold text-white hover:bg-slate-800 transition cursor-pointer"
           >
             Enquire About Furniture &amp; Combos
           </button>
@@ -682,7 +682,7 @@ export default function Home() {
       <section id="calculators" className="scroll-mt-40 bg-white border-y border-slate-200 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-700">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-teal-700">
               {t.calcEyebrow}
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
@@ -698,7 +698,7 @@ export default function Home() {
             <div className="rounded-3xl border border-slate-200 bg-[#F8FAFC] p-6 space-y-5 shadow-xs">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">
                     BENEFIT #1 • 10% YEARLY INTEREST
                   </span>
                   <h3 className="text-xl font-extrabold text-slate-900">
@@ -722,7 +722,7 @@ export default function Home() {
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                     MONTHLY MEMBERSHIP PAYMENT
                   </span>
-                  <span className="text-xl font-extrabold text-amber-700">
+                  <span className="text-xl font-extrabold text-teal-700">
                     {formatINR(monthlyClubAmount)} / month
                   </span>
                 </div>
@@ -733,7 +733,7 @@ export default function Home() {
                   step={500}
                   value={monthlyClubAmount}
                   onChange={(e) => setMonthlyClubAmount(Number(e.target.value))}
-                  className="w-full h-2 rounded-lg bg-slate-200 accent-amber-500 cursor-pointer"
+                  className="w-full h-2 rounded-lg bg-slate-200 accent-teal-600 cursor-pointer"
                 />
                 <div className="flex flex-wrap gap-2">
                   {[
@@ -748,8 +748,8 @@ export default function Home() {
                       onClick={() => setMonthlyClubAmount(preset.val)}
                       className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
                         monthlyClubAmount === preset.val
-                          ? 'bg-[#0B1221] text-white'
-                          : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-amber-50'
+                          ? 'bg-[#0B2B2E] text-white'
+                          : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-teal-50'
                       }`}
                     >
                       {preset.label}
@@ -769,10 +769,10 @@ export default function Home() {
                   <div className="mt-1 text-lg sm:text-xl font-extrabold text-emerald-700">+{formatINR(clubBonus)}</div>
                   <div className="text-[10px] text-emerald-700">Guaranteed Benefit</div>
                 </div>
-                <div className="rounded-2xl border border-amber-300 bg-[#FEF9EC] p-3.5">
-                  <div className="text-[10px] font-bold uppercase text-amber-800">Total Purchase Wallet</div>
-                  <div className="mt-1 text-lg sm:text-xl font-extrabold text-amber-900">{formatINR(clubWallet)}</div>
-                  <div className="text-[10px] text-amber-800">100% Usable in Store</div>
+                <div className="rounded-2xl border border-teal-300 bg-[#F0F9F8] p-3.5">
+                  <div className="text-[10px] font-bold uppercase text-teal-800">Total Purchase Wallet</div>
+                  <div className="mt-1 text-lg sm:text-xl font-extrabold text-teal-900">{formatINR(clubWallet)}</div>
+                  <div className="text-[10px] text-teal-800">100% Usable in Store</div>
                 </div>
               </div>
 
@@ -808,7 +808,7 @@ export default function Home() {
             <div className="rounded-3xl border border-slate-200 bg-[#F8FAFC] p-6 space-y-5 shadow-xs">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">
                     BENEFIT #2 • 0% INTEREST &amp; ₹0 FEE
                   </span>
                   <h3 className="text-xl font-extrabold text-slate-900">
@@ -841,7 +841,7 @@ export default function Home() {
                   step={500}
                   value={simPrice}
                   onChange={(e) => setSimPrice(Number(e.target.value))}
-                  className="w-full h-2 rounded-lg bg-slate-200 accent-amber-500 cursor-pointer"
+                  className="w-full h-2 rounded-lg bg-slate-200 accent-teal-600 cursor-pointer"
                 />
                 <div className="flex flex-wrap gap-2">
                   {[
@@ -856,8 +856,8 @@ export default function Home() {
                       onClick={() => setSimPrice(preset.val)}
                       className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
                         simPrice === preset.val
-                          ? 'bg-[#0B1221] text-white'
-                          : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-amber-50'
+                          ? 'bg-[#0B2B2E] text-white'
+                          : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-teal-50'
                       }`}
                     >
                       {preset.label}
@@ -920,7 +920,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl bg-[#0B1221] px-5 py-4 text-white">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl bg-[#0B2B2E] px-5 py-4 text-white">
                 <div>
                   <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
                     YOUR DIRECT NET SAVINGS
@@ -945,7 +945,7 @@ export default function Home() {
       <section id="membership" className="scroll-mt-40 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-700">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-teal-700">
               {t.memberEyebrow}
             </span>
             <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
@@ -958,9 +958,9 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setRulesOpen(true)}
-            className="shrink-0 inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-[#FEF9EC] px-4 py-2.5 text-xs font-extrabold text-amber-950 hover:bg-amber-100 transition cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-[#F0F9F8] px-4 py-2.5 text-xs font-extrabold text-teal-950 hover:bg-teal-100/80 transition cursor-pointer"
           >
-            <ClipboardList className="h-4 w-4 text-amber-700" />
+            <ClipboardList className="h-4 w-4 text-teal-700" />
             <span>View All 15 Official Club Rules &amp; T&amp;C</span>
           </button>
         </div>
@@ -974,7 +974,7 @@ export default function Home() {
             { num: '4', title: 'Choose Favourite Products', desc: 'Use 100% of your payments + 10% yearly bonus to buy appliances & enter 12 monthly draws!' }
           ].map((step) => (
             <div key={step.num} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-xs font-extrabold text-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-xs font-extrabold text-white">
                 {step.num}
               </div>
               <h3 className="text-sm font-extrabold text-slate-900">{step.title}</h3>
@@ -995,7 +995,7 @@ export default function Home() {
                   required
                   value={memberForm.fullName}
                   onChange={(e) => setMemberForm({ ...memberForm, fullName: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-amber-500"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-teal-600"
                 />
               </label>
 
@@ -1005,7 +1005,7 @@ export default function Home() {
                   <input
                     value={memberForm.fatherSpouse}
                     onChange={(e) => setMemberForm({ ...memberForm, fatherSpouse: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-amber-500"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-teal-600"
                   />
                 </label>
                 <label className="block space-y-1">
@@ -1014,7 +1014,7 @@ export default function Home() {
                     type="date"
                     value={memberForm.dob}
                     onChange={(e) => setMemberForm({ ...memberForm, dob: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-amber-500"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-teal-600"
                   />
                 </label>
               </div>
@@ -1026,7 +1026,7 @@ export default function Home() {
                     required
                     value={memberForm.mobile}
                     onChange={(e) => setMemberForm({ ...memberForm, mobile: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-amber-500"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-teal-600"
                   />
                 </label>
                 <label className="block space-y-1">
@@ -1034,7 +1034,7 @@ export default function Home() {
                   <select
                     value={memberForm.planId}
                     onChange={(e) => setMemberForm({ ...memberForm, planId: e.target.value as any })}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 font-semibold text-slate-900 outline-none focus:bg-white focus:border-amber-500"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 font-semibold text-slate-900 outline-none focus:bg-white focus:border-teal-600"
                   >
                     {CLUB_PLANS.map((pl) => (
                       <option key={pl.id} value={pl.id}>
@@ -1050,7 +1050,7 @@ export default function Home() {
                 <input
                   value={memberForm.locality}
                   onChange={(e) => setMemberForm({ ...memberForm, locality: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-amber-500"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-teal-600"
                 />
               </label>
 
@@ -1059,13 +1059,13 @@ export default function Home() {
                 <input
                   value={memberForm.execId}
                   onChange={(e) => setMemberForm({ ...memberForm, execId: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-amber-500"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none focus:bg-white focus:border-teal-600"
                 />
               </label>
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-3 text-xs font-extrabold text-white shadow-md hover:from-amber-400 hover:to-orange-500 transition cursor-pointer"
+                className="w-full rounded-xl bg-gradient-to-r from-teal-600 to-emerald-700 px-5 py-3 text-xs font-extrabold text-white shadow-md hover:from-teal-500 hover:to-emerald-600 transition cursor-pointer"
               >
                 Save &amp; Activate Digital Member Card
               </button>
@@ -1075,15 +1075,15 @@ export default function Home() {
           {/* Right: Bank Account Card + Digital ID Card Preview */}
           <div className="lg:col-span-7 space-y-5">
             {/* Official Bank Details */}
-            <div className="rounded-3xl border border-amber-200 bg-[#FEF9EC] p-5 shadow-xs space-y-3">
+            <div className="rounded-3xl border border-teal-200 bg-[#F0F9F8] p-5 shadow-xs space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-900">
                   OFFICIAL COMPANY BANK ACCOUNT
                 </span>
                 <button
                   type="button"
                   onClick={copyBankDetails}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1221] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B2B2E] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800 transition cursor-pointer"
                 >
                   {bankCopied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{bankCopied ? 'Copied!' : 'Copy Account Info'}</span>
@@ -1093,19 +1093,19 @@ export default function Home() {
                 <div><span className="text-slate-600">Bank Name:</span> <strong className="text-slate-900">{storeInfo.bankName}</strong></div>
                 <div><span className="text-slate-600">Branch:</span> <strong className="text-slate-900">{storeInfo.bankBranch}</strong></div>
                 <div className="sm:col-span-2"><span className="text-slate-600">A/C Holder:</span> <strong className="text-slate-900">{storeInfo.bankAccountHolder}</strong></div>
-                <div><span className="text-slate-600">A/C Number:</span> <strong className="font-mono text-amber-900">{storeInfo.bankAccountNumber}</strong></div>
-                <div><span className="text-slate-600">IFSC Code:</span> <strong className="font-mono text-amber-900">{storeInfo.bankIfsc}</strong></div>
+                <div><span className="text-slate-600">A/C Number:</span> <strong className="font-mono text-teal-900">{storeInfo.bankAccountNumber}</strong></div>
+                <div><span className="text-slate-600">IFSC Code:</span> <strong className="font-mono text-teal-900">{storeInfo.bankIfsc}</strong></div>
               </div>
-              <p className="text-[11px] text-amber-900/80 border-t border-amber-200/80 pt-2">
+              <p className="text-[11px] text-teal-900/80 border-t border-teal-200/80 pt-2">
                 Payment Modes Accepted: Cash, UPI Scan &amp; Pay, Card, or Direct Bank Transfer. Always collect a receipt for every payment.
               </p>
             </div>
 
             {/* Digital Membership Card */}
-            <div className="overflow-hidden rounded-3xl border-2 border-amber-400/50 bg-gradient-to-br from-[#0B1221] via-[#131D33] to-[#0B1221] text-white shadow-xl">
+            <div className="overflow-hidden rounded-3xl border-2 border-amber-300/50 bg-gradient-to-br from-[#0B2B2E] via-[#133C40] to-[#0B2B2E] text-white shadow-xl">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/5 px-6 py-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 font-black text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 font-black text-white">
                     HA
                   </div>
                   <div>
@@ -1119,7 +1119,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="inline-block rounded-full bg-amber-500 px-3 py-0.5 text-[10px] font-extrabold text-[#0B1221] uppercase">
+                  <span className="inline-block rounded-full bg-amber-500 px-3 py-0.5 text-[10px] font-extrabold text-[#0B2B2E] uppercase">
                     {currentPlan.tierLabel}
                   </span>
                   <div className="mt-1 font-mono text-xs font-bold text-amber-300">
@@ -1206,9 +1206,9 @@ export default function Home() {
               <span className="text-[11px] font-bold uppercase text-slate-500">Installments Paid</span>
               <div className="mt-1 text-2xl font-extrabold text-slate-900">{paidMonths.length} / 12 Months</div>
             </div>
-            <div className="rounded-2xl border border-amber-200 bg-[#FEF9EC] p-4">
-              <span className="text-[11px] font-bold uppercase text-amber-800">Amount Paid So Far</span>
-              <div className="mt-1 text-2xl font-extrabold text-amber-900">{formatINR(amountPaidSoFar)}</div>
+            <div className="rounded-2xl border border-teal-200 bg-[#F0F9F8] p-4">
+              <span className="text-[11px] font-bold uppercase text-teal-800">Amount Paid So Far</span>
+              <div className="mt-1 text-2xl font-extrabold text-teal-900">{formatINR(amountPaidSoFar)}</div>
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
               <span className="text-[11px] font-bold uppercase text-emerald-800">Projected 12-Mo Wallet (+10%)</span>
@@ -1218,7 +1218,7 @@ export default function Home() {
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200">
             <table className="w-full min-w-[680px] border-collapse text-left text-xs">
-              <thead className="bg-[#0B1221] text-[11px] uppercase tracking-wider text-slate-200">
+              <thead className="bg-[#0B2B2E] text-[11px] uppercase tracking-wider text-slate-200">
                 <tr>
                   <th className="px-4 py-3 font-bold">Month</th>
                   <th className="px-4 py-3 font-bold">Due Date</th>
@@ -1245,7 +1245,7 @@ export default function Home() {
                           className={`rounded-lg px-3 py-1 text-[11px] font-bold transition cursor-pointer ${
                             isPaid
                               ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200'
-                              : 'bg-amber-500 text-white hover:bg-amber-600'
+                              : 'bg-teal-600 text-white hover:bg-teal-700'
                           }`}
                         >
                           {isPaid ? '✓ Paid' : 'Mark Paid'}
@@ -1267,7 +1267,7 @@ export default function Home() {
       <section id="store-jobs" className="scroll-mt-40 bg-white border-t border-slate-200 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-1">
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-700">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-teal-700">
               {t.storeEyebrow}
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
@@ -1280,7 +1280,7 @@ export default function Home() {
             <div className="lg:col-span-6 rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm space-y-5">
               <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">
                     REGISTERED OFFICE &amp; SHOWROOM
                   </span>
                   <h3 className="mt-1 text-base sm:text-lg font-extrabold leading-snug text-slate-900">
@@ -1294,14 +1294,14 @@ export default function Home() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">OUR VISION</div>
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">OUR VISION</div>
                   <p className="leading-relaxed text-slate-700">
                     To bring the joy of modern home appliances to every home with trust, affordable EMIs and an exceptional customer experience.{' '}
                     <strong className="text-slate-900">Modern Appliances • Stronger Families • Brighter Tomorrows.</strong>
                   </p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">OUR MISSION</div>
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">OUR MISSION</div>
                   <p className="leading-relaxed text-slate-700">
                     To make home appliance buying simple and stress-free through transparent pricing, easy EMI options and member-focused benefits, while building long-term trust with every customer.
                   </p>
@@ -1323,14 +1323,14 @@ export default function Home() {
                   <div>
                     <div className="font-extrabold text-slate-900">Direct Helpline &amp; Membership Numbers:</div>
                     <div className="flex flex-wrap gap-x-1.5 text-slate-600">
-                      <a href={`tel:${storeInfo.primaryPhone.replace(/\s+/g, '')}`} className="font-extrabold text-amber-700 hover:underline">
+                      <a href={`tel:${storeInfo.primaryPhone.replace(/\s+/g, '')}`} className="font-extrabold text-teal-700 hover:underline">
                         {storeInfo.primaryPhone}
                       </a>
                       <span>(Primary)</span>
                       {storeInfo.secondaryPhones.map((ph) => (
                         <React.Fragment key={ph}>
                           <span>•</span>
-                          <a href={`tel:+91${ph.replace(/\s+/g, '')}`} className="hover:text-amber-700 hover:underline">
+                          <a href={`tel:+91${ph.replace(/\s+/g, '')}`} className="hover:text-teal-700 hover:underline">
                             {ph}
                           </a>
                         </React.Fragment>
@@ -1344,7 +1344,7 @@ export default function Home() {
                   <div>
                     <div className="font-extrabold text-slate-900">Email &amp; Online Storefront:</div>
                     <div className="flex flex-wrap items-center gap-x-2">
-                      <a href={`mailto:${storeInfo.email}`} className="font-bold text-amber-700 hover:underline">
+                      <a href={`mailto:${storeInfo.email}`} className="font-bold text-teal-700 hover:underline">
                         {storeInfo.email}
                       </a>
                       <span className="text-slate-400">•</span>
@@ -1352,7 +1352,7 @@ export default function Home() {
                         href={storeInfo.vyaparifyUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-bold text-amber-700 hover:underline"
+                        className="inline-flex items-center gap-1 font-bold text-teal-700 hover:underline"
                       >
                         <span>Open SmartHub × Vyaparify Digital Store</span>
                         <ExternalLink className="h-3 w-3" />
@@ -1363,9 +1363,9 @@ export default function Home() {
               </div>
 
               {/* Priority Showroom Visit Pass Box */}
-              <div className="rounded-2xl border border-amber-200 bg-[#FEF9EC] p-5 space-y-3">
-                <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-900">
-                  <Calendar className="h-3.5 w-3.5 text-amber-700" />
+              <div className="rounded-2xl border border-teal-200 bg-[#F0F9F8] p-5 space-y-3">
+                <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-teal-900">
+                  <Calendar className="h-3.5 w-3.5 text-teal-700" />
                   <span>BOOK A PRIORITY KURNOOL SHOWROOM VISIT / PRODUCT DEMO</span>
                 </div>
 
@@ -1373,7 +1373,7 @@ export default function Home() {
                   <div className="rounded-xl border border-emerald-300 bg-white p-4 text-xs space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="font-extrabold text-emerald-700">✓ Priority Visit Pass Generated</span>
-                      <span className="font-mono font-extrabold text-[#0B1221]">{visitPass.code}</span>
+                      <span className="font-mono font-extrabold text-[#0B2B2E]">{visitPass.code}</span>
                     </div>
                     <p className="text-slate-700">
                       Guest: <strong>{visitPass.name}</strong> ({visitPass.mobile}) • Date: <strong>{visitPass.date}</strong>
@@ -1381,7 +1381,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => setVisitPass(null)}
-                      className="text-[11px] font-bold text-amber-700 underline cursor-pointer"
+                      className="text-[11px] font-bold text-teal-700 underline cursor-pointer"
                     >
                       Book Another Visit
                     </button>
@@ -1394,26 +1394,26 @@ export default function Home() {
                         placeholder="Your Name *"
                         value={visitName}
                         onChange={(e) => setVisitName(e.target.value)}
-                        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-amber-500"
+                        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-teal-600"
                       />
                       <input
                         required
                         placeholder="Mobile Number *"
                         value={visitMobile}
                         onChange={(e) => setVisitMobile(e.target.value)}
-                        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-amber-500"
+                        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-teal-600"
                       />
                       <input
                         type="date"
                         required
                         value={visitDate}
                         onChange={(e) => setVisitDate(e.target.value)}
-                        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-900 outline-none focus:border-amber-500"
+                        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-900 outline-none focus:border-teal-600"
                       />
                     </div>
                     <button
                       type="submit"
-                      className="w-full rounded-xl bg-[#0B1221] px-4 py-3 text-xs font-extrabold text-white shadow-sm hover:bg-slate-800 transition cursor-pointer"
+                      className="w-full rounded-xl bg-[#0B2B2E] px-4 py-3 text-xs font-extrabold text-white shadow-sm hover:bg-slate-800 transition cursor-pointer"
                     >
                       Generate Priority Showroom Visit Pass
                     </button>
@@ -1423,7 +1423,7 @@ export default function Home() {
             </div>
 
             {/* Right Dark Navy Recruitment Card */}
-            <div className="lg:col-span-6 rounded-3xl bg-[#0B1221] p-6 sm:p-7 text-white shadow-2xl space-y-5 border border-white/10">
+            <div className="lg:col-span-6 rounded-3xl bg-[#0B2B2E] p-6 sm:p-7 text-white shadow-2xl space-y-5 border border-white/10">
               <div className="space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
                   <Briefcase className="h-3.5 w-3.5" />
@@ -1465,7 +1465,7 @@ export default function Home() {
                 ].map((b) => (
                   <div
                     key={b.title}
-                    className="rounded-xl border border-amber-500/35 bg-amber-500/5 px-2.5 py-3"
+                    className="rounded-xl border border-amber-300/40 bg-amber-400/5 px-2.5 py-3"
                   >
                     <div className="text-xs font-extrabold text-amber-400">{b.title}</div>
                     <div className="mt-0.5 text-[10px] text-slate-300">{b.sub}</div>
@@ -1517,7 +1517,7 @@ export default function Home() {
                       <select
                         value={jobRole}
                         onChange={(e) => setJobRole(e.target.value)}
-                        className="rounded-xl border border-white/15 bg-[#131D33] px-3.5 py-2.5 text-white outline-none focus:border-amber-400"
+                        className="rounded-xl border border-white/15 bg-[#133C40] px-3.5 py-2.5 text-white outline-none focus:border-amber-400"
                       >
                         <option value="Sales Executive (Full-Time)">Sales Executive (Full-Time)</option>
                         <option value="Sales Executive (Part-Time)">Sales Executive (Part-Time)</option>
@@ -1534,7 +1534,7 @@ export default function Home() {
                     </div>
                     <button
                       type="submit"
-                      className="w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-amber-500/20 hover:from-amber-400 hover:to-orange-500 transition cursor-pointer"
+                      className="w-full rounded-xl bg-gradient-to-r from-teal-600 to-emerald-700 px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-teal-700/20 hover:from-teal-500 hover:to-emerald-600 transition cursor-pointer"
                     >
                       Submit Application for Kurnool Team
                     </button>

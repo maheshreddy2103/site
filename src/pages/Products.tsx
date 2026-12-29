@@ -56,11 +56,11 @@ export default function Products() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] py-12 text-slate-900">
+    <div className="min-h-screen bg-[#F4F7F7] py-12 text-slate-900">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-[#FEF9EC] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-800 mb-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-[#F0F9F8] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-800 mb-2">
               <Sparkles className="h-3.5 w-3.5 text-amber-600" />
               <span>Authorized Multi-Brand Showroom Catalog</span>
             </div>
@@ -71,12 +71,12 @@ export default function Products() {
               Every item qualifies for HomePlus 0% Member EMI, ₹0 Processing Fee, and No CIBIL requirement.
             </p>
           </div>
-          <label className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-[#FEF9EC] px-4 py-2.5 text-xs font-bold text-amber-950 cursor-pointer select-none">
+          <label className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-[#F0F9F8] px-4 py-2.5 text-xs font-bold text-teal-950 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={showMemberEmi}
               onChange={(e) => setShowMemberEmi(e.target.checked)}
-              className="h-4 w-4 accent-amber-600"
+              className="h-4 w-4 accent-teal-600"
             />
             <span>Show 0% Member EMI &amp; Savings</span>
           </label>
@@ -97,13 +97,13 @@ export default function Products() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                   active
-                    ? 'bg-[#0B1221] text-white'
-                    : 'border border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50'
+                    ? 'bg-[#0B2B2E] text-white'
+                    : 'border border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-teal-50'
                 }`}
               >
                 <span>{cat.icon}</span>
                 <span>{cat.label}</span>
-                <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${active ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${active ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
                   {count}
                 </span>
               </button>
@@ -119,14 +119,14 @@ export default function Products() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search model or brand..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-xs outline-none focus:border-amber-500"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-xs outline-none focus:border-teal-600"
             />
           </div>
           <div className="md:col-span-2">
             <select
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-amber-500"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-teal-600"
             >
               <option value="All">All Brands</option>
               {HOMEPLUS_BRANDS.map((b) => (
@@ -137,7 +137,7 @@ export default function Products() {
           <div className="md:col-span-3">
             <div className="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
               <span>MAX PRICE</span>
-              <span className="text-amber-700">{formatINR(maxPrice)}</span>
+              <span className="text-teal-700">{formatINR(maxPrice)}</span>
             </div>
             <input
               type="range"
@@ -146,14 +146,14 @@ export default function Products() {
               step={1000}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="w-full h-2 accent-amber-500"
+              className="w-full h-2 accent-teal-600"
             />
           </div>
           <div className="md:col-span-2">
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-amber-500"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-teal-600"
             >
               <option value="featured">Featured</option>
               <option value="price-low">Price: Low to High</option>
@@ -180,18 +180,18 @@ export default function Products() {
             return (
               <article
                 key={p.sku}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-amber-400 hover:shadow-lg transition"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-teal-400 hover:shadow-lg transition"
               >
                 <div>
                   <div className="relative h-44 w-full overflow-hidden bg-slate-100 border-b border-slate-100">
                     <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <span className="absolute left-2.5 top-2.5 rounded-lg bg-[#0B1221]/90 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">{p.brand}</span>
+                    <span className="absolute left-2.5 top-2.5 rounded-lg bg-[#0B2B2E]/90 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">{p.brand}</span>
                     <span className="absolute right-2.5 top-2.5 rounded-lg bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold text-white">{p.discountPercent}% OFF</span>
                     <span className="absolute bottom-2.5 left-2.5 rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-bold text-slate-700">{p.badge}</span>
                   </div>
                   <div className="p-4 space-y-2">
                     <div className="text-[10px] font-mono text-slate-400">Model: {p.model}</div>
-                    <Link to={`/products/${p.sku}`} className="block text-sm font-extrabold text-slate-900 line-clamp-2 hover:text-amber-700">
+                    <Link to={`/products/${p.sku}`} className="block text-sm font-extrabold text-slate-900 line-clamp-2 hover:text-teal-700">
                       {p.name}
                     </Link>
                     <ul className="space-y-1 text-[11px] text-slate-600">
@@ -207,15 +207,15 @@ export default function Products() {
                     <span className="text-xs text-slate-400 line-through">{formatINR(p.mrp)}</span>
                   </div>
                   {showMemberEmi && (
-                    <div className="rounded-xl border border-amber-200/80 bg-[#FEF9EC] px-2.5 py-2 text-[11px]">
+                    <div className="rounded-xl border border-teal-200/80 bg-[#F0F9F8] px-2.5 py-2 text-[11px]">
                       <div className="font-extrabold text-emerald-700">0% Member EMI: {formatINR(p.monthlyEmi12)}/mo × 12</div>
-                      <div className="text-amber-900">Save ~{formatINR(estimateOtherStoreSavings(p.price))} vs other stores</div>
+                      <div className="text-teal-900">Save ~{formatINR(estimateOtherStoreSavings(p.price))} vs other stores</div>
                     </div>
                   )}
                   <button
                     type="button"
                     onClick={() => addToCart(p.sku)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-3 py-2 text-xs font-extrabold text-white hover:from-amber-400 hover:to-orange-500 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-700 px-3 py-2 text-xs font-extrabold text-white hover:from-teal-500 hover:to-emerald-600 cursor-pointer"
                   >
                     <ShoppingCart className="h-3.5 w-3.5" />
                     <span>+ Add to Showroom Order</span>
@@ -234,7 +234,7 @@ export default function Products() {
                     <button
                       type="button"
                       onClick={() => setActiveProductSku(p.sku)}
-                      className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-800 hover:border-amber-400 hover:bg-amber-50 cursor-pointer"
+                      className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-800 hover:border-teal-400 hover:bg-teal-50 cursor-pointer"
                     >
                       EMI &amp; Specs
                     </button>

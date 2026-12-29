@@ -72,19 +72,19 @@ export default function Navbar() {
   return (
     <div className="sticky top-0 z-50 w-full">
       {/* Top Announcement & Utility Bar */}
-      <div className="bg-[#0B1221] text-slate-200 border-b border-white/10">
+      <div className="bg-[#0B2B2E] text-slate-200 border-b border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px] sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-            <span className="font-bold text-amber-400">{t.promoTicker}</span>
+            <span className="font-bold text-amber-300">{t.promoTicker}</span>
             <span className="hidden md:inline text-white/30">|</span>
-            <span className="hidden md:inline font-mono text-[10px] text-slate-300">
+            <span className="hidden md:inline font-mono text-[10px] text-teal-100/75">
               CIN: {storeInfo.cin} • GSTIN: {storeInfo.gstin}
             </span>
           </div>
           <div className="flex items-center gap-2.5 ml-auto">
             <a
               href={`tel:${storeInfo.primaryPhone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 transition"
+              className="inline-flex items-center gap-1 font-bold text-teal-200 hover:text-white transition"
             >
               <Phone className="h-3 w-3" />
               <span>{storeInfo.primaryPhone}</span>
@@ -93,17 +93,17 @@ export default function Navbar() {
             <button
               type="button"
               onClick={toggleLanguage}
-              className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-0.5 font-semibold text-white hover:bg-white/15 transition cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-2 py-0.5 font-semibold text-white hover:bg-white/20 transition cursor-pointer"
             >
-              <Globe className="h-3 w-3 text-amber-400" />
+              <Globe className="h-3 w-3 text-amber-300" />
               <span>{t.langToggle}</span>
             </button>
             <button
               type="button"
               onClick={() => setEditStoreOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-0.5 font-semibold text-slate-200 hover:bg-white/15 hover:text-white transition cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-2 py-0.5 font-semibold text-slate-100 hover:bg-white/20 hover:text-white transition cursor-pointer"
             >
-              <Pencil className="h-3 w-3 text-amber-400" />
+              <Pencil className="h-3 w-3 text-amber-300" />
               <span>Edit Store Info</span>
             </button>
           </div>
@@ -116,15 +116,15 @@ export default function Navbar() {
           {/* Top Row: Brand + Search */}
           <div className="flex items-center justify-between gap-4 py-3">
             <Link to="/" className="flex items-center gap-3 group shrink-0">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-orange-600 text-white shadow-md shadow-amber-500/25 font-black text-base tracking-tight">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 via-teal-700 to-[#0B2B2E] text-amber-300 shadow-md shadow-teal-700/20 font-black text-base tracking-tight border border-amber-300/30">
                 HA
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm sm:text-base font-black tracking-tight text-slate-900 group-hover:text-amber-700 transition">
+                  <span className="text-sm sm:text-base font-black tracking-tight text-[#0F292E] group-hover:text-teal-700 transition">
                     {storeInfo.shortName}
                   </span>
-                  <span className="hidden sm:inline-block rounded-md bg-amber-100 border border-amber-200 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-900">
+                  <span className="hidden sm:inline-block rounded-md bg-teal-50 border border-teal-200 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
                     {storeInfo.cityBadge}
                   </span>
                 </div>
@@ -143,7 +143,7 @@ export default function Navbar() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t.searchPlaceholder}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 transition"
+                  className="w-full rounded-xl border border-slate-200 bg-[#F4F7F7] pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-500/15 transition"
                 />
               </div>
             </form>
@@ -165,28 +165,28 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => goToSection('appliances')}
-                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition cursor-pointer"
+                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-[#0F292E] hover:bg-teal-50 hover:text-teal-800 transition cursor-pointer"
               >
                 {t.navAppliances}
               </button>
               <button
                 type="button"
                 onClick={() => goToSection('calculators')}
-                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition cursor-pointer"
+                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-[#0F292E] hover:bg-teal-50 hover:text-teal-800 transition cursor-pointer"
               >
                 {t.navCalculators}
               </button>
               <button
                 type="button"
                 onClick={() => goToSection('membership')}
-                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition cursor-pointer"
+                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-[#0F292E] hover:bg-teal-50 hover:text-teal-800 transition cursor-pointer"
               >
                 {t.navMembership}
               </button>
               <button
                 type="button"
                 onClick={() => goToSection('store-jobs')}
-                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition cursor-pointer"
+                className="rounded-lg px-3 py-1.5 text-[13px] font-bold text-[#0F292E] hover:bg-teal-50 hover:text-teal-800 transition cursor-pointer"
               >
                 {t.navStoreJobs}
               </button>
@@ -197,9 +197,9 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setCompareOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-[#FEF9EC] px-3.5 py-1.5 text-[13px] font-bold text-amber-900 hover:bg-amber-100 transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-[#F0F9F8] px-3.5 py-1.5 text-[13px] font-bold text-teal-900 hover:bg-teal-100/80 transition cursor-pointer"
               >
-                <BarChart3 className="h-3.5 w-3.5 text-amber-600" />
+                <BarChart3 className="h-3.5 w-3.5 text-teal-700" />
                 <span>{t.navCompare}</span>
                 <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-extrabold text-white">
                   {compareIds.length}
@@ -210,11 +210,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setCartOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-1.5 text-[13px] font-extrabold text-white shadow-sm shadow-amber-500/30 hover:from-amber-400 hover:to-orange-500 transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-700 px-4 py-1.5 text-[13px] font-extrabold text-white shadow-sm shadow-teal-700/25 hover:from-teal-500 hover:to-emerald-600 transition cursor-pointer"
               >
                 <ShoppingCart className="h-3.5 w-3.5" />
                 <span>{t.navCart}</span>
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#0B1221] px-1.5 text-[11px] font-extrabold text-white">
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#0B2B2E] px-1.5 text-[11px] font-extrabold text-amber-300">
                   {cartCount}
                 </span>
               </button>
@@ -228,7 +228,7 @@ export default function Navbar() {
                       to={portalPath}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100"
                     >
-                      <UserIcon className="h-3.5 w-3.5 text-amber-600" />
+                      <UserIcon className="h-3.5 w-3.5 text-teal-700" />
                       <span>{user.name ? user.name.split(' ')[0] : 'Portal'}</span>
                     </Link>
                   )}
@@ -237,9 +237,9 @@ export default function Navbar() {
               ) : (
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#0F292E] hover:bg-teal-50 hover:border-teal-200 transition"
                 >
-                  <LogIn className="h-3.5 w-3.5 text-slate-500" />
+                  <LogIn className="h-3.5 w-3.5 text-teal-700" />
                   <span>Login</span>
                 </Link>
               )}
@@ -256,20 +256,20 @@ export default function Navbar() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t.searchPlaceholder}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2 text-xs text-slate-900 outline-none focus:border-amber-500"
+                  className="w-full rounded-xl border border-slate-200 bg-[#F4F7F7] pl-10 pr-4 py-2 text-xs text-slate-900 outline-none focus:border-teal-600"
                 />
               </form>
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <button type="button" onClick={() => goToSection('appliances')} className="rounded-xl bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-800">
+                <button type="button" onClick={() => goToSection('appliances')} className="rounded-xl bg-[#F4F7F7] px-3 py-2.5 text-left font-bold text-[#0F292E]">
                   {t.navAppliances}
                 </button>
-                <button type="button" onClick={() => goToSection('calculators')} className="rounded-xl bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-800">
+                <button type="button" onClick={() => goToSection('calculators')} className="rounded-xl bg-[#F4F7F7] px-3 py-2.5 text-left font-bold text-[#0F292E]">
                   {t.navCalculators}
                 </button>
-                <button type="button" onClick={() => goToSection('membership')} className="rounded-xl bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-800">
+                <button type="button" onClick={() => goToSection('membership')} className="rounded-xl bg-[#F4F7F7] px-3 py-2.5 text-left font-bold text-[#0F292E]">
                   {t.navMembership}
                 </button>
-                <button type="button" onClick={() => goToSection('store-jobs')} className="rounded-xl bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-800">
+                <button type="button" onClick={() => goToSection('store-jobs')} className="rounded-xl bg-[#F4F7F7] px-3 py-2.5 text-left font-bold text-[#0F292E]">
                   {t.navStoreJobs}
                 </button>
               </div>
@@ -280,7 +280,7 @@ export default function Navbar() {
                     setMobileMenuOpen(false)
                     setCompareOpen(true)
                   }}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-[#FEF9EC] px-3 py-2 text-xs font-bold text-amber-900"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-teal-200 bg-[#F0F9F8] px-3 py-2 text-xs font-bold text-teal-900"
                 >
                   <BarChart3 className="h-3.5 w-3.5" />
                   {t.navCompare} ({compareIds.length})
@@ -291,7 +291,7 @@ export default function Navbar() {
                     setMobileMenuOpen(false)
                     setCartOpen(true)
                   }}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-3 py-2 text-xs font-extrabold text-white"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-700 px-3 py-2 text-xs font-extrabold text-white"
                 >
                   <ShoppingCart className="h-3.5 w-3.5" />
                   {t.navCart} ({cartCount})

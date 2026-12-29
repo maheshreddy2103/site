@@ -5,8 +5,8 @@
 :root {
   font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', Inter, system-ui, sans-serif;
   color-scheme: light;
-  background-color: #F5F7FA;
-  color: #0B1221;
+  background-color: #F4F7F7;
+  color: #0F292E;
 }
 
 html {
@@ -22,8 +22,8 @@ html.dark {
 body {
   margin: 0;
   padding: 0;
-  background-color: #F5F7FA;
-  color: #0B1221;
+  background-color: #F4F7F7;
+  color: #0F292E;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
